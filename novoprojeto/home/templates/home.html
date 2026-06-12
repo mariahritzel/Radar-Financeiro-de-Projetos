@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Produtos</title>
+  </head>
+  <body>
+    <h1>Adicionar Produto</h1>
+
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+      <button type="submit">Salvar</button>
+    </form>
+
+    <hr />
+
+    <h2>Lista de Produtos</h2>
+
+    <ul>
+      {% for produto in produtos %}
+      <li>{{ produto.nome }} - R$ {{ produto.preco }}</li>
+      {% empty %}
+      <li>Nenhum produto cadastrado</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
